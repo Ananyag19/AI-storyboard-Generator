@@ -5,37 +5,6 @@ scene parsing → character/location detection → shot planning & camera
 angles (LLM) → image-generation prompts → storyboard frame images →
 a browsable HTML storyboard + downloadable ZIP.
 
-## Image endpoint: what's actually used
-
-`https://idmvton.babydino.co.in` hosts four routes. From its Swagger schema:
-
-| Route | Needs | Usable for storyboard frames? |
-|---|---|---|
-| `POST /tryon` | `human_img` + `garm_img` (virtual try-on) | ❌ needs a source photo pair, not a text prompt |
-| `POST /generate-garment` | `prompt` only (form-urlencoded) | ✅ **used by default** — plain text-to-image |
-| `POST /img2img-garment` | `file` + `prompt` (img2img) | ❌ needs a source image |
-| `POST /studio-background` | `file` + `prompt` (composite/restyle) | ❌ needs a source image |
-
-Only `/generate-garment` accepts a bare text prompt, so that's what this
-app is wired up to by default (`IMAGE_ENDPOINT_PATH=/generate-garment`,
-`IMAGE_ENDPOINT_CONTENT_TYPE=form` since it's form-urlencoded, not JSON).
-It only exposes a `prompt` field — no negative prompt, seed, step count,
-or size controls, so those aren't sent.
-
-The response is a bare JSON string (base64 image data or a URL — the
-client in `image_gen.py` handles either). This has been tested against
-the confirmed schema with a mocked request/response; you should still
-run `python test_image_endpoint.py "some prompt"` once against the live
-endpoint to confirm real output quality before generating a full storyboard.
-
-The other three routes (`/tryon`, `/img2img-garment`, `/studio-background`)
-aren't wired into the pipeline, but could be useful later — e.g. running a
-character's reference portrait through `/img2img-garment` to keep their
-look consistent across shots. Everything is config-driven in `.env`
-(`IMAGE_ENDPOINT_PATH`, `IMAGE_ENDPOINT_CONTENT_TYPE`,
-`IMAGE_ENDPOINT_PAYLOAD_TEMPLATE`, `IMAGE_RESPONSE_KEYS`), so pointing this
-at a different route or host entirely is a config change, not a code change.
-
 ## Features
 
 - **Script parsing**: upload `.docx` / `.pdf` / `.txt` / `.fountain`, or paste text
