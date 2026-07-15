@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Script-to-Storyboard Tool</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🎬 AI Script-to-Storyboard Tool</h1>
+    <p class="subtitle">Paste or upload a script → get an AI-generated shot-by-shot storyboard.</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <label for="scriptText">Paste script</label>
+      <textarea id="scriptText" rows="12" placeholder="INT. COFFEE SHOP - DAY&#10;&#10;JESS sits by the window, staring at her phone...&#10;&#10;JESS&#10;(quietly)&#10;I can't believe he actually said that."></textarea>
+
+      <div class="or-divider">— or —</div>
+
+      <label for="scriptFile">Upload script file (.docx, .pdf, .txt, .fountain)</label>
+      <input type="file" id="scriptFile" accept=".docx,.pdf,.txt,.fountain">
+
+      <div class="row">
+        <div class="field">
+          <label for="style">Visual style</label>
+          <input type="text" id="style" value="cinematic black and white pencil sketch storyboard art">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="previewBtn">Preview Scenes</button>
+        <button id="generateBtn" class="primary">Generate Full Storyboard</button>
+      </div>
+
+      <p id="statusMsg" class="status"></p>
+    </section>
+
+    <section id="results"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

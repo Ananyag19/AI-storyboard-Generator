@@ -1,0 +1,64 @@
+:root {
+  --bg: #121218;
+  --panel: #1c1d25;
+  --border: #2b2c36;
+  --text: #eaeaf0;
+  --muted: #9a9aa8;
+  --accent: #6f8cff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+header { padding: 32px 40px 8px; }
+header h1 { margin: 0 0 4px; font-size: 26px; }
+.subtitle { color: var(--muted); margin: 0; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px 40px 60px; }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+}
+label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+textarea, input[type=text], select, input[type=file] {
+  width: 100%;
+  background: #0f1016;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  margin-bottom: 16px;
+}
+.or-divider { text-align: center; color: var(--muted); margin: 4px 0 16px; font-size: 13px; }
+.row { display: flex; gap: 16px; }
+.field { flex: 1; }
+.actions { display: flex; gap: 12px; margin-top: 8px; }
+button {
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #2a2b36;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 14px;
+}
+button.primary { background: var(--accent); border-color: var(--accent); color: #0b0c10; font-weight: 600; }
+button:hover { opacity: 0.9; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.status { color: var(--muted); min-height: 20px; margin-top: 12px; }
+#results { margin-top: 28px; }
+.scene-block { margin-bottom: 32px; }
+.scene-block h3 { border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.shot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; margin-top: 16px; }
+.shot-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.shot-frame { aspect-ratio: 16/9; background: #0d0e13; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 12px; text-align: center; padding: 10px; }
+.shot-frame img { width: 100%; height: 100%; object-fit: cover; }
+.shot-meta { padding: 12px 14px; font-size: 13px; }
+.tag { display: inline-block; background: #2a2b36; border-radius: 6px; padding: 2px 8px; font-size: 11px; margin: 2px 4px 2px 0; color: #a9d0ff; }
+.download-bar { margin-top: 20px; display: flex; gap: 12px; }

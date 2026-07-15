@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+backend/outputs/*
+!backend/outputs/.gitkeep
+test_output.png
+.venv/
+venv/
