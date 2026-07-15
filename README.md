@@ -123,16 +123,3 @@ through to the next one in the list. Only if all three are unconfigured
 or fail does shot planning raise an error (each scene also has a
 built-in single-shot fallback so the pipeline still produces *something*
 even then).
-
-## Known limitations / next steps
-
-- `/generate-garment` only takes a plain prompt — no negative prompt, seed,
-  steps, or resolution control, so shot variety/consistency depends
-  entirely on prompt wording. Test output quality with
-  `test_image_endpoint.py` before generating a full storyboard.
-- Character/location detection is heuristic (regex + spaCy), not perfect —
-  works best on properly-formatted screenplay text; plain prose scripts
-  fall back to paragraph-chunking and NER, which is rougher.
-- No auth/rate-limiting — add if you deploy this beyond local/internal use.
-- No persistence/database — projects live on disk under `backend/outputs/`
-  until you clean them up.
